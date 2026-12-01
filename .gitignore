@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+firmware_esp32/build/
+firmware_esp32/managed_components/
+firmware_esp32/sdkconfig.old
