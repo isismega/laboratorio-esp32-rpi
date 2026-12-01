@@ -15,22 +15,46 @@ idf.py build
 idf.py -p /dev/ttyACM0 flash
 ```
 
-Ajuste a porta. A compilação foi verificada com ESP-IDF 5.5.1 e 6.0.2; a montagem e as medições precisam ser validadas nas placas da turma. O perfil da aula usa 120.000 ofertas (10 minutos) por caso, com 6.000 ofertas de aquecimento (30 s) e janela final de 1 s. O coletor adota 120.000 ofertas por padrão; o firmware recebe esse total no comando START, sem precisar ser recompilado por duração. O timeout da carga é de 15 minutos.
+## Configuração do Buildroot
 
-Leia o tutorial completo antes de iniciar a campanha. Não use o monitor serial junto com o coletor.
+As imagens Linux convencional e PREEMPT_RT utilizadas neste trabalho
+foram compiladas a partir do Buildroot 2026.08.1, utilizando os arquivos
+de configuração disponibilizados pelo professor.
 
-## Ordem dos casos em aula
+Os arquivos utilizados estão disponíveis em `buildroot-config/`:
 
-Execute E1 → E2 → E3 → E4:
+- `configs/rpi3_benchmark_arm64_nonrt_defconfig`: configuração Linux convencional.
+- `configs/rpi3_benchmark_arm64_rt_defconfig`: configuração Linux PREEMPT_RT.
+- `custom-scripts/linux-nonrt.fragment`: fragmento de configuração do kernel convencional.
+- `custom-scripts/linux-rt.fragment`: fragmento de configuração do kernel PREEMPT_RT.
 
-| Caso | Kernel | Carga |
-|---|---|---|
-| E1 | Convencional | Sem stress-ng |
-| E2 | Convencional | CPU e memória |
-| E3 | PREEMPT_RT | Sem stress-ng |
-| E4 | PREEMPT_RT | CPU e memória |
+O código-fonte original do benchmark executado na Raspberry Pi está
+disponível em:
 
-A troca de imagem é feita uma única vez, após E2 e antes de E3. Compare E1/E3 sem carga e E2/E4 com carga.
+https://github.com/crmoratelli/rpi_benchmark
+
+As imagens compiladas e os demais arquivos do ambiente de compilação
+do Buildroot não estão incluídos neste repositório.
+
+## Resultados experimentais
+
+Foram realizadas as quatro execuções experimentais (E1, E2, E3 e E4),
+com 120.000 ofertas por condição, período de 5 ms e deadline de 3 ms.
+
+Os dados coletados e os resultados da análise estão organizados em:
+
+- `dados/`: dados experimentais das quatro execuções.
+- `graficos/`: gráficos CCDF, estatísticas e resultados da análise.
+
+Os gráficos e as métricas utilizados no relatório podem ser
+reproduzidos utilizando os comandos apresentados anteriormente
+neste README.
+
+## Registros experimentais
+
+A pasta `registros/` contém capturas de telas dos terminais
+utilizados durante a realização dos experimentos, documentando
+os procedimentos e as configurações disponíveis.
 
 ## Gráficos e tabela do relatório
 
