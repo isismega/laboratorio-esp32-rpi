@@ -1,0 +1,38 @@
+{
+  "execucao": "E2-5ms-001",
+  "valida": true,
+  "erros": [],
+  "metadados": {
+    "versao_protocolo": 2,
+    "ofertas": 120000,
+    "periodo_us": 5000,
+    "deadline_us": 3000,
+    "janela_final_us": 1000000,
+    "aquecimento_ofertas": 6000,
+    "req_gpio": 25,
+    "ack_gpio": 26,
+    "capacidade_fila": 1024
+  },
+  "integridade": {
+    "overflow": 0,
+    "ack_inesperado": 0,
+    "ofertas_perdidas_gerador": 0,
+    "atraso_maximo_gerador_us": 5,
+    "erros_gpio_timer": 0,
+    "flags": 0
+  },
+  "run_tag": 3575889216,
+  "contagens": {
+    "": 0,
+    "no_prazo": 119998,
+    "atrasada": 2,
+    "nao_admitida_ocupado": 0,
+    "sem_resposta_ao_encerrar": 0
+  },
+  "respostas_observadas": 120000,
+  "fracao_respostas": 1.0,
+  "taxa_global_falha": 1.6666666666666667e-05,
+  "crc_erros": 0,
+  "bytes_inesperados": 0,
+  "atraso_maximo_gerador_us": 5
+}
